@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Turn your cameras into business intelligence. Custom computer vision AI that sees patterns, detects issues, and delivers insights—automatically."
+    />
+    <title>Dhakma | Vision Intelligence That Works</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://dhakma.io/images/Dhakma-logo-with-text-and-tagline.png"
+    />
+
+    <!-- Distinctive Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* Refined Color Palette */
+        --color-canvas: #fafaf9;
+        --color-surface: #ffffff;
+        --color-text-primary: #1c1917;
+        --color-text-secondary: #57534e;
+        --color-text-tertiary: #78716c;
+        --color-accent: #0f766e;
+        --color-accent-hover: #0d9488;
+        --color-accent-light: #5eead4;
+        --color-border: #e7e5e4;
+        --color-border-subtle: #f5f5f4;
+
+        /* Typography */
+        --font-display: 'Familjen Grotesk', -apple-system, sans-serif;
+        --font-body: 'Lora', Georgia, serif;
+
+        /* Spacing */
+        --spacing-unit: 8px;
+        --section-padding: calc(var(--spacing-unit) * 15);
+
+        /* Shadows */
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+        --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-canvas: #0a0a0a;
+          --color-surface: #171717;
+          --color-text-primary: #fafafa;
+          --color-text-secondary: #a3a3a3;
+          --color-text-tertiary: #737373;
+          --color-border: #262626;
+          --color-border-subtle: #1f1f1f;
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--color-canvas);
+        color: var(--color-text-primary);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Typography Scale */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-display);
+        line-height: 1.2;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 600;
+      }
+
+      /* Layout Containers */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 calc(var(--spacing-unit) * 3);
+      }
+
+      .container-narrow {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 calc(var(--spacing-unit) * 3);
+      }
+
+      .container-wide {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 calc(var(--spacing-unit) * 3);
+      }
+
+      /* Navigation */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(250, 250, 249, 0.8);
+        backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid var(--color-border-subtle);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .nav {
+          background: rgba(10, 10, 10, 0.8);
+        }
+      }
+
+      .nav-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+
+      .nav-logo img {
+        height: 32px;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-logo:hover img {
+        transform: scale(1.02);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: calc(var(--spacing-unit) * 4);
+        align-items: center;
+        list-style: none;
+      }
+
+      .nav-link {
+        font-family: var(--font-display);
+        font-size: 0.9375rem;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--color-text-primary);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--color-accent);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit));
+        padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+        background: var(--color-accent);
+        color: white;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(15, 118, 110, 0.2);
+      }
+
+      .nav-cta:hover {
+        background: var(--color-accent-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding-top: calc(72px + var(--spacing-unit) * 10);
+        padding-bottom: calc(var(--spacing-unit) * 12);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 1400px;
+        height: 600px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(94, 234, 212, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 1.5);
+        padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 100px;
+        margin-bottom: calc(var(--spacing-unit) * 4);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .hero-badge-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--color-accent);
+        border-radius: 50%;
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .hero-badge-text {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+      }
+
+      .hero-title {
+        margin-bottom: calc(var(--spacing-unit) * 3);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-title-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--color-accent) 0%,
+          var(--color-accent-light) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        color: var(--color-text-secondary);
+        max-width: 720px;
+        margin: 0 auto calc(var(--spacing-unit) * 3);
+        line-height: 1.6;
+      }
+
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--spacing-unit) * 4);
+        flex-wrap: wrap;
+        margin-bottom: calc(var(--spacing-unit) * 5);
+        font-size: 0.9375rem;
+        color: var(--color-text-secondary);
+      }
+
+      .hero-stat {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit));
+      }
+
+      .hero-stat strong {
+        color: var(--color-accent);
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      .hero-cta-group {
+        display: flex;
+        gap: calc(var(--spacing-unit) * 2);
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: calc(var(--spacing-unit) * 10);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 1.5);
+        padding: calc(var(--spacing-unit) * 2.5) calc(var(--spacing-unit) * 5);
+        background: var(--color-accent);
+        color: white;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.0625rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+      }
+
+      .btn-primary:hover {
+        background: var(--color-accent-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(15, 118, 110, 0.35);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 1.5);
+        padding: calc(var(--spacing-unit) * 2.5) calc(var(--spacing-unit) * 5);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.0625rem;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--color-accent);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Hero Video Showcase */
+      .hero-video-showcase {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--color-border);
+      }
+
+      .hero-video-showcase video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+      }
+
+      .hero-trust {
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--spacing-unit) * 6);
+        flex-wrap: wrap;
+        padding: calc(var(--spacing-unit) * 6) 0;
+        margin-top: calc(var(--spacing-unit) * 8);
+        border-top: 1px solid var(--color-border-subtle);
+      }
+
+      .trust-item {
+        text-align: center;
+      }
+
+      .trust-value {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-accent);
+        line-height: 1;
+        margin-bottom: calc(var(--spacing-unit));
+      }
+
+      .trust-label {
+        font-size: 0.875rem;
+        color: var(--color-text-tertiary);
+      }
+
+      /* Section Styles */
+      .section {
+        padding: var(--section-padding) 0;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: calc(var(--spacing-unit) * 8);
+      }
+
+      .section-label {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+        display: block;
+      }
+
+      .section-title {
+        margin-bottom: calc(var(--spacing-unit) * 2);
+      }
+
+      .section-description {
+        font-size: 1.125rem;
+        color: var(--color-text-secondary);
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* Visual Solutions Grid - VIDEO FIRST */
+      .visual-solutions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: calc(var(--spacing-unit) * 4);
+        margin-top: calc(var(--spacing-unit) * 8);
+      }
+
+      .solution-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .solution-card:hover {
+        border-color: var(--color-accent);
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .solution-video {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .solution-video video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .solution-tag {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 2);
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 100px;
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-accent-light);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .solution-content {
+        padding: calc(var(--spacing-unit) * 4);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .solution-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+      }
+
+      .solution-description {
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+        margin-bottom: calc(var(--spacing-unit) * 3);
+        flex: 1;
+      }
+
+      .solution-link {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--color-accent);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit));
+        transition: gap 0.2s ease;
+      }
+
+      .solution-link:hover {
+        gap: calc(var(--spacing-unit) * 1.5);
+      }
+
+      /* Founder Section */
+      .founder-section {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .founder-content {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: calc(var(--spacing-unit) * 6);
+        align-items: center;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .founder-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--color-accent) 0%,
+          var(--color-accent-light) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .founder-text {
+        flex: 1;
+      }
+
+      .founder-label {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+        display: block;
+      }
+
+      .founder-name {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: calc(var(--spacing-unit));
+        letter-spacing: -0.02em;
+      }
+
+      .founder-title {
+        font-size: 1.125rem;
+        color: var(--color-text-secondary);
+        margin-bottom: calc(var(--spacing-unit) * 3);
+      }
+
+      .founder-credentials {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--spacing-unit) * 1.5);
+        margin-bottom: calc(var(--spacing-unit) * 3);
+      }
+
+      .credential {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 1.5);
+        font-size: 0.9375rem;
+        color: var(--color-text-secondary);
+      }
+
+      .credential-icon {
+        width: 24px;
+        height: 24px;
+        background: rgba(15, 118, 110, 0.1);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-accent);
+        font-weight: 700;
+      }
+
+      .founder-cta-text {
+        font-size: 1.125rem;
+        color: var(--color-text-primary);
+        padding: calc(var(--spacing-unit) * 3);
+        background: rgba(15, 118, 110, 0.05);
+        border-left: 3px solid var(--color-accent);
+        border-radius: 8px;
+        font-style: italic;
+      }
+
+      /* Full Width Showcase */
+      .showcase-full {
+        display: grid;
+        gap: calc(var(--spacing-unit) * 10);
+      }
+
+      .showcase-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(var(--spacing-unit) * 6);
+        align-items: center;
+      }
+
+      .showcase-item:nth-child(even) {
+        direction: rtl;
+      }
+
+      .showcase-item:nth-child(even) > * {
+        direction: ltr;
+      }
+
+      .showcase-video-large {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--color-border);
+      }
+
+      .showcase-video-large video {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: contain;
+      }
+
+      .showcase-text {
+        padding: calc(var(--spacing-unit) * 4);
+      }
+
+      .showcase-label {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+        display: block;
+      }
+
+      .showcase-title {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        margin-bottom: calc(var(--spacing-unit) * 3);
+        letter-spacing: -0.02em;
+      }
+
+      .showcase-description {
+        color: var(--color-text-secondary);
+        font-size: 1.125rem;
+        line-height: 1.7;
+        margin-bottom: calc(var(--spacing-unit) * 4);
+      }
+
+      .showcase-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: calc(var(--spacing-unit) * 3);
+      }
+
+      .stat {
+        padding: calc(var(--spacing-unit) * 3);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+      }
+
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-accent);
+        margin-bottom: calc(var(--spacing-unit) * 0.5);
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        color: var(--color-text-tertiary);
+      }
+
+      /* How It Works */
+      .steps-container {
+        max-width: 960px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .steps-container::before {
+        content: '';
+        position: absolute;
+        left: 39px;
+        top: 80px;
+        bottom: 80px;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          var(--color-accent) 0%,
+          var(--color-accent-light) 100%
+        );
+        opacity: 0.2;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: calc(var(--spacing-unit) * 5);
+        margin-bottom: calc(var(--spacing-unit) * 8);
+      }
+
+      .step:last-child {
+        margin-bottom: 0;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--color-accent) 0%,
+          var(--color-accent-light) 100%
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 8px 24px rgba(15, 118, 110, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-content {
+        padding-top: calc(var(--spacing-unit) * 1.5);
+      }
+
+      .step-title {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+      }
+
+      .step-description {
+        color: var(--color-text-secondary);
+        font-size: 1.125rem;
+        line-height: 1.7;
+      }
+
+      /* Testimonial */
+      .testimonial-section {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: calc(var(--spacing-unit) * 4);
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .testimonial-card {
+        padding: calc(var(--spacing-unit) * 5);
+        background: var(--color-canvas);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        text-align: left;
+      }
+
+      .testimonial-stars {
+        display: flex;
+        gap: calc(var(--spacing-unit) * 0.5);
+        margin-bottom: calc(var(--spacing-unit) * 3);
+      }
+
+      .star {
+        color: #f59e0b;
+        font-size: 1.25rem;
+      }
+
+      .testimonial-quote {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        margin-bottom: calc(var(--spacing-unit) * 3);
+        font-style: italic;
+        color: var(--color-text-primary);
+      }
+
+      .testimonial-author {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: calc(var(--spacing-unit) * 0.5);
+      }
+
+      .testimonial-role {
+        color: var(--color-text-tertiary);
+        font-size: 0.9375rem;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: linear-gradient(
+          135deg,
+          var(--color-accent) 0%,
+          var(--color-accent-hover) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 1200px;
+        height: 100%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta-title {
+        color: white;
+        margin-bottom: calc(var(--spacing-unit) * 3);
+      }
+
+      .cta-description {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 720px;
+        margin: 0 auto calc(var(--spacing-unit) * 5);
+      }
+
+      .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 1.5);
+        padding: calc(var(--spacing-unit) * 2.5) calc(var(--spacing-unit) * 5);
+        background: white;
+        color: var(--color-accent);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.125rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      .cta-features {
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--spacing-unit) * 4);
+        flex-wrap: wrap;
+        margin-top: calc(var(--spacing-unit) * 5);
+        font-family: var(--font-display);
+        font-size: 0.9375rem;
+        opacity: 0.9;
+      }
+
+      .cta-feature {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit));
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        padding: calc(var(--spacing-unit) * 8) 0 calc(var(--spacing-unit) * 4);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: calc(var(--spacing-unit) * 6);
+        margin-bottom: calc(var(--spacing-unit) * 6);
+      }
+
+      .footer-brand img {
+        height: 40px;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+      }
+
+      .footer-description {
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+      }
+
+      .footer-title {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: calc(var(--spacing-unit) * 2);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: calc(var(--spacing-unit) * 1.5);
+      }
+
+      .footer-link {
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-link:hover {
+        color: var(--color-accent);
+      }
+
+      .footer-bottom {
+        padding-top: calc(var(--spacing-unit) * 4);
+        border-top: 1px solid var(--color-border-subtle);
+        text-align: center;
+        color: var(--color-text-tertiary);
+        font-size: 0.875rem;
+      }
+
+      /* Animations */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .fade-in-up:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .fade-in-up:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .fade-in-up:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .fade-in-up:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .showcase-item {
+          grid-template-columns: 1fr;
+        }
+
+        .showcase-item:nth-child(even) {
+          direction: ltr;
+        }
+
+        .visual-solutions-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .founder-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .founder-image {
+          margin: 0 auto;
+        }
+
+        .founder-credentials {
+          align-items: center;
+        }
+
+        .testimonial-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: calc(72px + var(--spacing-unit) * 6);
+        }
+
+        .hero-trust {
+          gap: calc(var(--spacing-unit) * 4);
+        }
+
+        .hero-stats {
+          flex-direction: column;
+          gap: calc(var(--spacing-unit) * 2);
+        }
+
+        .steps-container::before {
+          display: none;
+        }
+
+        .step {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .step-number {
+          margin: 0 auto calc(var(--spacing-unit) * 2);
+        }
+
+        .showcase-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Smooth Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="container">
+        <div class="nav-content">
+          <a href="/" class="nav-logo">
+            <img
+              src="https://dhakma.io/images/Dhakma-logo-with-text-and-tagline.png"
+              alt="Dhakma"
+            />
+          </a>
+          <ul class="nav-links">
+            <li><a href="#solutions" class="nav-link">Solutions</a></li>
+            <li><a href="#results" class="nav-link">Results</a></li>
+            <li><a href="#process" class="nav-link">How It Works</a></li>
+            <li><a href="/case-studies/" class="nav-link">Case Studies</a></li>
+            <li><a href="/contact/" class="nav-cta">Book a Call →</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container-narrow">
+        <div class="hero-content">
+          <div class="hero-badge fade-in-up">
+            <div class="hero-badge-dot"></div>
+            <span class="hero-badge-text"
+              >Oil & Gas · Retail · Construction · Sports Analytics</span
+            >
+          </div>
+
+          <h1 class="hero-title fade-in-up">
+            Turn Your Cameras Into<br />
+            <span class="hero-title-gradient">Business Intelligence</span>
+          </h1>
+
+          <p class="hero-subtitle fade-in-up">
+            Custom computer vision AI that sees patterns, detects issues, and
+            delivers insights—automatically. From surveillance systems to
+            production lines, we make your visual data work for you.
+          </p>
+
+          <div class="hero-stats fade-in-up">
+            <div class="hero-stat"><strong>80%</strong> faster inspections</div>
+            <div class="hero-stat"><strong>40%</strong> better accuracy</div>
+            <div class="hero-stat"><strong>$500K+</strong> annual savings</div>
+          </div>
+
+          <div class="hero-cta-group fade-in-up">
+            <a href="/contact/" class="btn-primary">
+              See What's Possible
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </a>
+            <a href="#solutions" class="btn-secondary">Watch It Work</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-wide fade-in-up" style="animation-delay: 0.6s">
+        <div class="hero-video-showcase">
+          <video autoplay loop muted playsinline>
+            <source
+              src="https://dhakma.io/videos/aerial-shipyard-segmentation-video.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-trust">
+          <div class="trust-item">
+            <div class="trust-value">20+</div>
+            <div class="trust-label">Production Systems</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">99.2%</div>
+            <div class="trust-label">Average Accuracy</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">$50M+</div>
+            <div class="trust-label">Client Funding</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">PhD-Led</div>
+            <div class="trust-label">Expert Team</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions - VISUAL FIRST -->
+    <section id="solutions" class="section">
+      <div class="container-wide">
+        <div class="section-header reveal">
+          <span class="section-label">What We Solve</span>
+          <h2 class="section-title">See It in Action</h2>
+          <p class="section-description">
+            You already have the cameras. We build the AI that turns your visual
+            data into actionable business insights—automatically detecting,
+            counting, and analyzing what matters.
+          </p>
+        </div>
+
+        <div class="visual-solutions-grid">
+          <div class="solution-card reveal">
+            <div class="solution-video">
+              <span class="solution-tag">Quality Control</span>
+              <video autoplay loop muted playsinline>
+                <source
+                  src="https://dhakma.io/videos/gas-pipeline-segmentation.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+            <div class="solution-content">
+              <h3 class="solution-title">Detect Defects Automatically</h3>
+              <p class="solution-description">
+                Spot corrosion, cracks, and surface defects instantly. Our AI
+                inspects infrastructure, production lines, and equipment
+                24/7—catching issues before they become costly problems.
+              </p>
+              <a href="/services/model-development/" class="solution-link">
+                Learn more →
+              </a>
+            </div>
+          </div>
+
+          <div class="solution-card reveal">
+            <div class="solution-video">
+              <span class="solution-tag">Analytics</span>
+              <video autoplay loop muted playsinline>
+                <source
+                  src="https://dhakma.io/videos/people-counting-station.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+            <div class="solution-content">
+              <h3 class="solution-title">Count & Track in Real-Time</h3>
+              <p class="solution-description">
+                Monitor foot traffic, track assets, and analyze movement
+                patterns automatically. Get precise counts and insights that
+                optimize staffing, inventory, and operations.
+              </p>
+              <a href="/services/analysis-insights/" class="solution-link">
+                Learn more →
+              </a>
+            </div>
+          </div>
+
+          <div class="solution-card reveal">
+            <div class="solution-video">
+              <span class="solution-tag">Performance</span>
+              <video autoplay loop muted playsinline>
+                <source
+                  src="https://dhakma.io/videos/tennis-analysis.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+            <div class="solution-content">
+              <h3 class="solution-title">Measure & Analyze Movement</h3>
+              <p class="solution-description">
+                Capture precise movements and trajectories automatically. From
+                sports analytics to safety monitoring, turn motion into
+                measurable performance data.
+              </p>
+              <a
+                href="/services/interactive-applications/"
+                class="solution-link"
+              >
+                Learn more →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section section">
+      <div class="container">
+        <div class="founder-content reveal">
+          <div class="founder-image">👨‍💻</div>
+          <div class="founder-text">
+            <span class="founder-label">Led by Experts</span>
+            <h2 class="founder-name">Dr. Tharindu Mathew</h2>
+            <p class="founder-title">Founder & Lead Computer Vision Engineer</p>
+
+            <div class="founder-credentials">
+              <div class="credential">
+                <div class="credential-icon">🎓</div>
+                <span>PhD Computer Science, Purdue University</span>
+              </div>
+              <div class="credential">
+                <div class="credential-icon">🏢</div>
+                <span>Former Microsoft Research Engineer</span>
+              </div>
+              <div class="credential">
+                <div class="credential-icon">🌍</div>
+                <span>US-Based Team, Global Delivery</span>
+              </div>
+            </div>
+
+            <div class="founder-cta-text">
+              "No sales calls. No middlemen. You'll speak directly with me to
+              validate your approach and build the right solution."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Width Showcase -->
+    <section
+      id="results"
+      class="section"
+      style="background: var(--color-canvas)"
+    >
+      <div class="container-wide">
+        <div class="section-header reveal">
+          <span class="section-label">Real Results</span>
+          <h2 class="section-title">Built for the Real World</h2>
+          <p class="section-description">
+            Our AI doesn't just work in perfect lab conditions—it thrives in
+            messy, challenging environments where off-the-shelf solutions fail.
+          </p>
+        </div>
+
+        <div class="showcase-full">
+          <div class="showcase-item reveal">
+            <div class="showcase-video-large">
+              <video autoplay loop muted playsinline>
+                <source
+                  src="https://dhakma.io/videos/identifying-groceries-and-adding.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-label">Retail Innovation</span>
+              <h3 class="showcase-title">Instant Product Recognition</h3>
+              <p class="showcase-description">
+                Retailers use our AI to identify products instantly for
+                autonomous checkout and real-time inventory tracking—reducing
+                friction and preventing stock-outs.
+              </p>
+              <div class="showcase-stats">
+                <div class="stat">
+                  <div class="stat-value">98%</div>
+                  <div class="stat-label">Recognition Accuracy</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">2 sec</div>
+                  <div class="stat-label">Average Processing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-item reveal">
+            <div class="showcase-video-large">
+              <video autoplay loop muted playsinline>
+                <source
+                  src="https://dhakma.io/videos/people-counting-noisy-enviorenment.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-label">Challenging Conditions</span>
+              <h3 class="showcase-title">Works When Others Fail</h3>
+              <p class="showcase-description">
+                Our systems handle occlusion, poor lighting, and crowded scenes
+                where generic solutions break down. Built for real-world
+                conditions, not perfect labs.
+              </p>
+              <div class="showcase-stats">
+                <div class="stat">
+                  <div class="stat-value">24/7</div>
+                  <div class="stat-label">Continuous Operation</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">99.9%</div>
+                  <div class="stat-label">Uptime</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section
+      id="process"
+      class="section"
+      style="background: var(--color-surface)"
+    >
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <span class="section-label">How It Works</span>
+          <h2 class="section-title">From Challenge to Solution</h2>
+          <p class="section-description">
+            We handle the entire journey—from understanding your unique
+            challenge to delivering a production-ready system that works
+            reliably in the real world.
+          </p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step reveal">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3 class="step-title">Understand Your Challenge</h3>
+              <p class="step-description">
+                We start with your business problem, not the technology. In a
+                strategy session, we assess your visual data, define clear
+                success metrics, and validate whether computer vision is the
+                right solution.
+              </p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3 class="step-title">Build Your Custom AI</h3>
+              <p class="step-description">
+                We develop and train AI models specifically for your unique
+                conditions—whether that's your specific products, environments,
+                or quality standards. No generic solutions that break in the
+                real world.
+              </p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3 class="step-title">Deploy & Scale</h3>
+              <p class="step-description">
+                We integrate the AI into your existing workflow and
+                infrastructure. You get a solution that runs reliably in
+                production, with ongoing support to ensure it keeps performing
+                as your needs evolve.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonial-section section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Client Success</span>
+          <h2 class="section-title">Trusted by Leaders</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card reveal">
+            <div class="testimonial-stars">
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+            </div>
+            <p class="testimonial-quote">
+              "The team did a deep dive into our C++ code and was the first to
+              correctly identify and resolve our performance issues. Very happy
+              with their expertise and professional communication."
+            </p>
+            <p class="testimonial-author">Mark Lichma</p>
+            <p class="testimonial-role">Founder & CEO, MDi Touch</p>
+          </div>
+
+          <div class="testimonial-card reveal">
+            <div class="testimonial-stars">
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+            </div>
+            <p class="testimonial-quote">
+              "Their custom AI solution reduced our inspection time by 80% while
+              improving accuracy. The ROI was immediate and the system has been
+              running flawlessly for 6 months."
+            </p>
+            <p class="testimonial-author">Industry Leader</p>
+            <p class="testimonial-role">Oil & Gas Infrastructure</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section section">
+      <div class="container-narrow">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Make Your Cameras Smarter?</h2>
+          <p class="cta-description">
+            Book a free strategy session with Dr. Tharindu. We'll assess
+            feasibility, outline potential approaches, and give you a clear
+            understanding of what's possible—no sales pitch, just engineering.
+          </p>
+          <a href="/contact/" class="cta-button">
+            Book Strategy Call
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </a>
+          <div class="cta-features">
+            <div class="cta-feature">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>Direct Engineer Access</span>
+            </div>
+            <div class="cta-feature">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>No Long-Term Contracts</span>
+            </div>
+            <div class="cta-feature">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>Free Consultation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img
+              src="https://dhakma.io/images/Dhakma-logo-with-text-and-tagline.png"
+              alt="Dhakma"
+            />
+            <p class="footer-description">
+              Custom computer vision AI that transforms visual data into
+              business intelligence. Led by PhD experts, trusted by industry
+              leaders.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Services</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="/services/data-annotation/" class="footer-link"
+                  >Data & Annotation</a
+                >
+              </li>
+              <li>
+                <a href="/services/model-development/" class="footer-link"
+                  >Model Development</a
+                >
+              </li>
+              <li>
+                <a href="/services/analysis-insights/" class="footer-link"
+                  >Analysis & Insights</a
+                >
+              </li>
+              <li>
+                <a href="/services/deployment/" class="footer-link"
+                  >Deployment & Optimization</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Industries</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="/industries/surveying/" class="footer-link"
+                  >Construction & Surveying</a
+                >
+              </li>
+              <li>
+                <a href="/industries/retail/" class="footer-link"
+                  >Retail & Commerce</a
+                >
+              </li>
+              <li>
+                <a href="/industries/oil-and-gas/" class="footer-link"
+                  >Energy & Infrastructure</a
+                >
+              </li>
+              <li>
+                <a href="/industries/public-safety/" class="footer-link"
+                  >Public Safety</a
+                >
+              </li>
+              <li>
+                <a href="/industries/media-and-art/" class="footer-link"
+                  >Sports & Media</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Company</h4>
+            <ul class="footer-links">
+              <li><a href="/about/" class="footer-link">About</a></li>
+              <li>
+                <a href="/case-studies/" class="footer-link">Case Studies</a>
+              </li>
+              <li><a href="/pricing/" class="footer-link">Pricing</a></li>
+              <li><a href="/blog/" class="footer-link">Blog</a></li>
+              <li><a href="/contact/" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 Dhakma. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll reveal on scroll
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const revealOnScroll = () => {
+        revealElements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+
+          if (elementTop < windowHeight * 0.85) {
+            element.classList.add('active');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', revealOnScroll);
+      revealOnScroll(); // Initial check
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
